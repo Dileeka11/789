@@ -94,6 +94,13 @@ $("document").ready(function () {
                             window.setTimeout(function () {
                                 window.location.replace('success.php');
                             }, 4000);
+                        } else if (result.status === "already_registered") {
+                            swal({
+                                title: "Already Registered!",
+                                text: "Are you already registered? This NIC number is already registered for this course, center, year and batch.",
+                                type: "warning",
+                                showConfirmButton: true,
+                            });
                         } else if (result.status === "error") {
                             swal({
                                 title: "Error!",

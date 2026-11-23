@@ -5,7 +5,12 @@ include '../../class/include.php';
 //create student
 
 if (isset($_POST['create'])) {
-    
+
+    // Block duplicate registration: same NIC for the same course, center, year and batch
+    if (Applications::isAlreadyRegistered($_POST['nic'], $_POST['request_course_id'])) {
+        echo json_encode(["status" => 'already_registered']);
+        exit();
+    }
 
     $APPLICATIONS = new Applications(NULL);
     

@@ -82,6 +82,34 @@ class Applications {
         }
     }
 
+    /**
+     * Check whether a student (by NIC) has already applied for the same
+     * course, center, year and batch as the given course request.
+     */
+    public static function isAlreadyRegistered($nic, $request_course_id) {
+
+        $nic = strtoupper(preg_replace('/[^0-9A-Za-z]/', '', $nic));
+        $request_course_id = (int) $request_course_id;
+
+        if ($nic === '' || $request_course_id <= 0) {
+            return FALSE;
+        }
+
+        $query = "SELECT COUNT(a.`id`) AS `cnt`
+                  FROM `applications` a
+                  INNER JOIN `course_request` cr ON cr.`id` = a.`request_course_id`
+                  INNER JOIN `course_request` cur ON cur.`id` = $request_course_id
+                  WHERE UPPER(TRIM(a.`nic`)) = '$nic'
+                    AND cr.`course_id` = cur.`course_id`
+                    AND cr.`center_id` = cur.`center_id`
+                    AND cr.`year` = cur.`year`
+                    AND cr.`batch` = cur.`batch`";
+
+        $db = new Database();
+        $result = mysqli_fetch_array($db->readQuery($query));
+        return $result && (int) $result['cnt'] > 0;
+    }
+
       public function update() {
 
         $query = "UPDATE  `applications` SET "
