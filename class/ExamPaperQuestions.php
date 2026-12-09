@@ -59,9 +59,11 @@ class ExamPaperQuestions
         }
         return $array_res;
     }
-    public function getQuestionsByExamPaperId($paper_id)
+    public function getQuestionsByExamPaperId($paper_id, $order = 'DESC')
     {
-        $query = "SELECT * FROM `exam_paper_questions` WHERE `exam_paper_id` = $paper_id ORDER BY `id` DESC";
+        $order = strtoupper($order) === 'ASC' ? 'ASC' : 'DESC';
+        $paper_id = (int) $paper_id;
+        $query = "SELECT * FROM `exam_paper_questions` WHERE `exam_paper_id` = $paper_id ORDER BY `id` $order";
         $db = new Database();
         $result = $db->readQuery($query);
         $array_res = array();

@@ -13,7 +13,7 @@ $COURSETRADE = new CourseTrade($COURSE->tradecode);
 $EXAMPERIOD = new ExamPeriod($EXAM_PAPER->exam_period_id);
 
 $PAPER_QUES = new ExamPaperQuestions(null);
-$all_selected_questions = $PAPER_QUES->getQuestionsByExamPaperId($paper_id);
+$all_selected_questions = $PAPER_QUES->getQuestionsByExamPaperId($paper_id, 'ASC');
 $all_selected_questions_ids = $PAPER_QUES->getQuestionIdsByExamPaperId($paper_id);
 
 ?>
@@ -108,9 +108,9 @@ margin-bottom:0px
                             <div class="card">
                             <div class="col-md-4">
                             
-<button class="btn btn-primary mb-3 ms-2" onclick="printExamPaper()" style="margin-left: 10px; margin-top:30px;">
-    <i class="fa fa-print"></i> Print
-</button>
+<a href="print-exam-paper.php?id=<?= (int) $paper_id ?>&period=<?= (int) $period_id ?>" target="_blank" class="btn btn-primary mb-3 ms-2" style="margin-left: 10px; margin-top:30px;">
+    <i class="fa fa-print"></i> Print Preview
+</a>
 </div>
 <!-- Print Header - Only visible when printing -->
 <div class="print-header" style="display: none;">
@@ -128,7 +128,7 @@ margin-bottom:0px
                                     $MODULE = new CourseModule($QUESTION->module_id);
                                     $key++;
                                 ?>
-                                    <div class="card-body" style="margin-bottom:0px;padding-bottom:0px;padding-top:5px;>
+                                    <div class="card-body" style="margin-bottom:0px;padding-bottom:0px;padding-top:5px;">
                                         <h4 class="card-title mb-4">
                                             <span style="display: block; padding-bottom:0px">
                                                 <?= $key . '.'  ?>

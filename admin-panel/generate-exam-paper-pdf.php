@@ -12,7 +12,7 @@ $COURSE = new Course($EXAM_PAPER->course_id);
 $COURSETRADE = new CourseTrade($COURSE->tradecode);
 $EXAMPERIOD = new ExamPeriod($EXAM_PAPER->exam_period_id);
 $PAPER_QUES = new ExamPaperQuestions(null);
-$all_selected_questions = $PAPER_QUES->getQuestionsByExamPaperId($paper_id);
+$all_selected_questions = $PAPER_QUES->getQuestionsByExamPaperId($paper_id, 'ASC');
 
 // Extend TCPDF with custom Header and Footer
 class MYPDF extends TCPDF {
