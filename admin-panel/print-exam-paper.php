@@ -31,7 +31,7 @@ function exam_text($COURSE, $en, $si, $ta)
     return implode('<br>', $parts);
 }
 
-$can_edit = isset($_SESSION['type']) && $_SESSION['type'] == 1;
+$can_edit = isset($_SESSION['type']) && in_array((int) $_SESSION['type'], [1, 4, 14], true);
 $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 ?>
 <!doctype html>
@@ -214,9 +214,9 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
         </label>
         <label>Answer labels
             <select id="opt-labels">
-                <option value="none">None</option>
+                <option value="num" selected>1. 2. 3. 4.</option>
                 <option value="alpha">(a) (b) (c) (d)</option>
-                <option value="num">1) 2) 3) 4)</option>
+                <option value="none">None</option>
             </select>
         </label>
         <div class="actions">
@@ -263,8 +263,11 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
             $q_text = exam_text($COURSE, $QUESTION->question, $QUESTION->question_sinhala, $QUESTION->question_tamil);
             $answers = [];
             for ($i = 1; $i <= 4; $i++) {
+                $a_text = exam_text($COURSE, $QUESTION->{"answer_$i"}, $QUESTION->{"answer_{$i}_sinhala"}, $QUESTION->{"answer_{$i}_tamil"});
+                // Drop a leading bullet typed into the answer, so the printed number is not followed by "•".
+                $a_text = preg_replace('/^((?:\s|&nbsp;|<[^>]*>)*)(?:•|&bull;|●|▪|◦)\s*/u', '$1', (string) $a_text);
                 $answers[$i] = [
-                    'text'  => exam_text($COURSE, $QUESTION->{"answer_$i"}, $QUESTION->{"answer_{$i}_sinhala"}, $QUESTION->{"answer_{$i}_tamil"}),
+                    'text'  => $a_text,
                     'image' => $QUESTION->{"image_answer_$i"},
                 ];
             }
@@ -337,7 +340,7 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
                 var mode = val('opt-labels');
                 document.querySelectorAll('.lbl').forEach(function(l) {
                     var i = parseInt(l.dataset.i, 10);
-                    l.textContent = mode === 'alpha' ? '(' + 'abcd'[i - 1] + ')' : mode === 'num' ? i + ')' : '';
+                    l.textContent = mode === 'alpha' ? '(' + 'abcd'[i - 1] + ')' : mode === 'num' ? i + '.' : '';
                     l.style.display = mode === 'none' ? 'none' : '';
                 });
 

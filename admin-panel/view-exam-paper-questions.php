@@ -144,8 +144,8 @@ margin-bottom:0px
                                                 }
                                                 ?>
                                               
-                                              <?php if($_SESSION['type']  == 1 ){ ?>
-                                                <a href="edit-questions.php?id=<?php echo $QUESTION->id?>"> <button class="btn btn-primary btn-sm pull-right add-btn" >Edit</button> </a>
+                                              <?php if (in_array((int) $_SESSION['type'], [1, 4, 14], true)) { ?>
+                                                <a href="edit-questions.php?id=<?= (int) $QUESTION->id ?>" class="btn btn-success btn-sm pull-right" title="Edit this question">Edit</a>
                                                 <?php }?>
                                                 
                                             </span>
