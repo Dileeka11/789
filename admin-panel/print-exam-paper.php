@@ -38,7 +38,7 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 
 <head>
     <meta charset="utf-8" />
-    <title>Print Exam Paper - <?= htmlspecialchars($COURSE->name) ?></title>
+    <title>Print Exam Paper - <?= htmlspecialchars($COURSE->cname) ?></title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="assets/images/favicon.ico">
     <style>
@@ -167,6 +167,11 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 
         #source { display: none; }
 
+        /* while saving the PDF, hide the on-screen helpers */
+        body.capturing .q-ctrl { display: none !important; }
+        body.capturing .q, body.capturing .q:hover { outline: none !important; }
+        body.capturing .sheet { box-shadow: none; }
+
         /* ---------- print ---------- */
         @page { size: A4; margin: 0; }
 
@@ -215,6 +220,7 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
         <div class="actions">
             <a href="view-exam-paper-questions.php?id=<?= $paper_id ?>&period=<?= $period_id ?>"><button type="button" class="btn-light">Back</button></a>
             <button type="button" class="btn-light" id="btn-reset">Reset adjustments</button>
+            <button type="button" class="btn-light" id="btn-pdf">Save PDF</button>
             <button type="button" class="btn-print" onclick="window.print()">Print</button>
         </div>
         <p class="hint">
@@ -231,7 +237,7 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
                 <img src="assets/images/exam/emblem.png" alt="">
                 <div class="lh-title">
                     National Youth Services Council<br>
-                    <?= htmlspecialchars($COURSE->name) ?><br>
+                    <?= htmlspecialchars($COURSE->cname) ?><br>
                     <span data-bind="opt-exam"></span><br>
                     <span data-bind="opt-session"></span>
                 </div>
@@ -288,6 +294,8 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 
     <div id="pages"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         (function() {
             var STORE_KEY = 'examPrint:<?= $paper_id ?>';
@@ -421,6 +429,38 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
                     q.querySelector('.space').value = 0;
                 });
                 paginate();
+            });
+
+            // Save PDF: each A4 page is captured as an image (keeps Sinhala / Tamil text exactly as on screen).
+            document.getElementById('btn-pdf').addEventListener('click', function() {
+                var btn = this;
+                if (!window.html2canvas || !window.jspdf) {
+                    alert('PDF tools could not load (internet needed). Use Print and choose "Save as PDF".');
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = 'Creating PDF...';
+                document.body.classList.add('capturing');
+                var pdf = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+                var sheets = Array.prototype.slice.call(pagesEl.querySelectorAll('.sheet'));
+                var chain = Promise.resolve();
+                sheets.forEach(function(sheet, i) {
+                    chain = chain.then(function() {
+                        return html2canvas(sheet, { scale: 2.5, backgroundColor: '#ffffff', useCORS: true });
+                    }).then(function(canvas) {
+                        if (i > 0) pdf.addPage();
+                        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 210, 297);
+                    });
+                });
+                chain.then(function() {
+                    pdf.save(<?= json_encode(preg_replace('/[^A-Za-z0-9]+/', '-', $COURSE->cname . ' exam paper ' . $EXAMPERIOD->year)) ?> + '.pdf');
+                }).catch(function(e) {
+                    alert('Could not create the PDF: ' + e);
+                }).then(function() {
+                    document.body.classList.remove('capturing');
+                    btn.disabled = false;
+                    btn.textContent = 'Save PDF';
+                });
             });
 
             // Wait for logos and question images so the heights are right.

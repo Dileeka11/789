@@ -114,7 +114,7 @@ margin-bottom:0px
 </div>
 <!-- Print Header - Only visible when printing -->
 <div class="print-header" style="display: none;">
-    <h2 style="text-align: center; margin-bottom: 5px;"><?= htmlspecialchars($COURSE->name) ?> (<?= htmlspecialchars($EXAM_PAPER->course_id) ?>)</h2>
+    <h2 style="text-align: center; margin-bottom: 5px;"><?= htmlspecialchars($COURSE->cname) ?> (<?= htmlspecialchars($EXAM_PAPER->course_id) ?>)</h2>
     <p style="text-align: center; margin-bottom: 10px;">
         <strong>Year:</strong> <?= $EXAMPERIOD->year ?> | 
         <strong>Batch:</strong> <?= $EXAMPERIOD->batch ?>
