@@ -31,6 +31,7 @@ function exam_text($COURSE, $en, $si, $ta)
     return implode('<br>', $parts);
 }
 
+$can_edit = isset($_SESSION['type']) && $_SESSION['type'] == 1;
 $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 ?>
 <!doctype html>
@@ -159,6 +160,7 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
 
         .q:hover { outline: 1px dashed #9aa3ff; }
         .q:hover .q-ctrl { display: flex; }
+        .q-ctrl a.edit { font-size: 11px; padding: 2px 8px; border-radius: 3px; background: #2ab57d; color: #fff; text-decoration: none; }
         .q-ctrl input { width: 44px; font-size: 11px; padding: 1px 3px; }
         .q-ctrl button { font-size: 11px; padding: 2px 6px; cursor: pointer; border: 1px solid #bbb; background: #f5f5f5; border-radius: 3px; }
         .q.forced .q-ctrl button.brk { background: #5156be; color: #fff; border-color: #5156be; }
@@ -219,12 +221,13 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
         </label>
         <div class="actions">
             <a href="view-exam-paper-questions.php?id=<?= $paper_id ?>&period=<?= $period_id ?>"><button type="button" class="btn-light">Back</button></a>
+            <button type="button" class="btn-light" onclick="location.reload()" title="Load the latest question text after editing">Refresh</button>
             <button type="button" class="btn-light" id="btn-reset">Reset adjustments</button>
             <button type="button" class="btn-light" id="btn-pdf">Save PDF</button>
             <button type="button" class="btn-print" onclick="window.print()">Print</button>
         </div>
         <p class="hint">
-            A question is never split across two pages. Hover over a question to push it to the next page
+            A question is never split across two pages. Hover over a question to <b>Edit</b> it (opens in a new tab; save there, then press <b>Refresh</b> here), push it to the next page
             (<b>Next page</b>) or add extra space above it (<b>+mm</b>). Settings are saved for this paper on this computer.
             In the print dialog choose A4, margins "None" or "Default", and turn off "Headers and footers".
         </p>
@@ -285,6 +288,9 @@ $default_session = trim($EXAMPERIOD->year . ' ' . date('F'));
                     <?php } ?>
                 </div>
                 <div class="q-ctrl">
+                    <?php if ($can_edit) { ?>
+                        <a href="edit-questions.php?id=<?= (int) $QUESTION->id ?>" target="_blank" class="edit" title="Edit this question in a new tab, save it, then come back and press Refresh">Edit</a>
+                    <?php } ?>
                     <button type="button" class="brk" title="Start this question on a new page">Next page</button>
                     <span>+</span><input type="number" class="space" min="0" max="150" step="1" value="0" title="Extra space above this question (mm)"><span>mm</span>
                 </div>
