@@ -96,7 +96,7 @@ $id = $_GET['id'];
                                             <?php
                                             $EXAMPERIOD = new ExamPeriod(NULL);
                                             foreach ($EXAMPERIOD->all() as $period) {
-                                                if($period['year'] == 2026 && $period['batch'] == 1  ){
+                                                // if($period['year'] == 2026 && $period['batch'] == 1  ){
                                             ?>
                                                 <tr>
                                                     <td><?= $period['year'] ?></td>
@@ -123,7 +123,7 @@ $id = $_GET['id'];
                                                     </td>
                                                 </tr>
                                             <?php
-                                            }
+                                            // } // end of commented-out 2026 batch 1 if
                                             }?>
                                         </tbody>
                                     </table>
