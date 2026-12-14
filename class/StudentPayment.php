@@ -79,6 +79,22 @@ class StudentPayment {
     }
     
     
+    public function getTotalPaidByCourseCenterBatch($course_id, $year, $batch, $center_id) {
+
+        $db = new Database();
+        $query = "SELECT COALESCE(SUM(sp.`payment_amount`), 0) AS total_paid
+                  FROM `student_payment` sp
+                  INNER JOIN `student` s ON s.`id` = sp.`student_id`
+                  WHERE s.`course_id` = '" . mysqli_real_escape_string($db->DB_CON, $course_id) . "'
+                  AND s.`year` = '" . mysqli_real_escape_string($db->DB_CON, $year) . "'
+                  AND s.`batch` = '" . mysqli_real_escape_string($db->DB_CON, $batch) . "'
+                  AND s.`centercode` = '" . mysqli_real_escape_string($db->DB_CON, $center_id) . "'";
+
+        $result = mysqli_fetch_array($db->readQuery($query));
+
+        return $result ? (float) $result['total_paid'] : 0;
+    }
+
      public function getStudentPayment($id) {
 
         $query = 'SELECT * FROM `student_payment` WHERE `student_id` ="' . $id . '"   ORDER BY payment_date ASC';

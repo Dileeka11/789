@@ -185,7 +185,6 @@ class CourseRequest
         if ($years != '' && $batch != '') {
             $this_year = date("Y");
             
-            var_dump($batch);
             
             if($batch == 0 ){
                  $query = "SELECT * FROM course_request   WHERE year = '" . $years . "'";

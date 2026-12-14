@@ -166,6 +166,7 @@ if (isset($_GET['batch'])) {
                                                 <th>Training Center </th>
                                                 <th>Course Name</th>
                                                 <th>Amount (Rs.)</th>
+                                                <th>Total Paid (Rs.)</th>
                                                 <th>Full / Part / Short </th>
                                                 <th>NVQ Level </th>
                                                 <th>Durarion (Month)</th>
@@ -215,6 +216,7 @@ if (isset($_GET['batch'])) {
                                                     <td><?= $CENTERS->center_name ?></td>
                                                     <td><?= $COURSE->courseid  .' - '.$COURSE->cname ?></td>
                                                     <td><?= isset($request['course_fee']) && $request['course_fee'] !== '' ? number_format((float) $request['course_fee'], 2) : '-' ?></td>
+                                                    <td><?= number_format((new StudentPayment(NULL))->getTotalPaidByCourseCenterBatch($request['course_id'], $year, $request['batch'], $request['center_id']), 2) ?></td>
                                                     <td><?= $type ?></td>
                                                     <td><?= $COURSE->level; ?></td>
                                                     <td><?= $COURSE->durationm; ?> months</td>
