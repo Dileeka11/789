@@ -376,6 +376,7 @@ $US = new User($_SESSION['id']);
                             <li><a href="center-final-course-request-count-report.php">Course student count</a></li>
                            <li><a href="center-exam-attendance-report.php">Theory Attendance Sheet</a></li>
                             <li><a href="center-practical-mark-sheet.php">Practical Attendance & Mark Sheet</a></li>
+                            <li><a href="center-admission-report.php">Admission Report</a></li>
                             <li><a href="center-dropout-student-report.php">Drop Out Student </a></li>
                             <li><a href="center-student-practical-mark-report.php">Practical Mark Report </a></li>
                             <?php
