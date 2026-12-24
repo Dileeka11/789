@@ -77,8 +77,7 @@ foreach ($students as $i => $student) {
     $APP = new Applications($STUDENT->application_id);
 
     $html .= '<div' . ($i < $total - 1 ? ' style="page-break-after:always;"' : '') . '>';
-    $html .= '<div style="text-align:right; font-family: Calibri, Arial, sans-serif; font-size:13px;">Form No : NYSC-TCM/09/2021</div>';
-    $html .= '<div style="text-align:center; font-family: Calibri, Arial, sans-serif; font-weight:bold; font-size:17px; margin:22px 0 18px 0;">' . admEsc($center_heading) . '</div>';
+    $html .= '<div style="text-align:center; font-family: Calibri, Arial, sans-serif; font-weight:bold; font-size:17px; margin:0 0 16px 0;">' . admEsc($center_heading) . '</div>';
 
     $html .= '<div class="row">Admission form for <u>' . admEsc($COURSE->cname) . ' (' . $course_type . ')</u> final examination</div>';
     $html .= '<div class="row" style="text-align:center; padding-left:180px;">Year<b>:</b> <u>' . admEsc($year) . '</u> &nbsp; Batch : <u>' . admBatchOrdinal($batch) . ' Batch</u></div>';
@@ -100,8 +99,27 @@ foreach ($students as $i => $student) {
 
     $html .= '<div class="row">This candidate is allowed to sit for this written / practical examination.</div>';
 
-    $html .= '<div style="height:70px;"></div>';
+    $html .= '<div style="height:55px;"></div>';
     $html .= '<div style="line-height:1.35;">Officer In Charge (Training Division)<br>National Youth Services Council<br>' . admEsc($center_name) . '.</div>';
+
+    // ---- Cut-off section (below dashed line) ----
+    $html .= '<div style="border-top:1px dashed #000; margin:12px -50px 16px -50px;"></div>';
+    $html .= '<div class="row">Name of the Course : <span style="' . $dotted . '">' . admEsc($COURSE->cname) . '</span> &nbsp;(' . $course_type . ')</div>';
+    $html .= '<div class="row">Examination Number: <span style="' . $dotted . '">' . admEsc($STUDENT->id) . '</span></div>';
+    $html .= '<div class="row">Name of the Candidate: <span style="' . $dotted . '">' . admEsc(trim($STUDENT->fname . ' ' . $STUDENT->lname)) . '</span></div>';
+    $html .= '<div class="row">National Identity Card Number: <span style="' . $dotted . '">' . admEsc($STUDENT->nic) . '</span></div>';
+
+    $th = 'border:1px solid #000; padding:4px; font-weight:bold; text-align:center; vertical-align:middle;';
+    $td = 'border:1px solid #000; padding:3px 6px; height:20px;';
+    $html .= '<table style="width:100%; border-collapse:collapse; font-size:14px; margin:6px 0 22px 0;">';
+    $html .= '<tr><th style="' . $th . ' width:26%;">Paper / Test</th><th style="' . $th . ' width:16%;">Date</th><th style="' . $th . ' width:14%;">Time</th><th style="' . $th . ' width:16%;">Candidate&rsquo;s<br>Signature</th><th style="' . $th . ' width:16%;">Initials of<br>Investigator</th></tr>';
+    foreach (array('Theory Test', 'Practical Test', 'Oral Test') as $test) {
+        $html .= '<tr><td style="' . $td . '">' . $test . '</td><td style="' . $td . '"></td><td style="' . $td . '"></td><td style="' . $td . '"></td><td style="' . $td . '"></td></tr>';
+    }
+    $html .= '</table>';
+
+    $html .= '<div class="row">Signature of Supervisor: &nbsp;………………………………</div>';
+    $html .= '<div class="row">Supervisor&rsquo;s name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: &nbsp;………………………………</div>';
 
     $html .= '</div>';
 }
