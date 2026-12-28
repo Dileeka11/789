@@ -122,7 +122,7 @@ $USERS = new User($_SESSION['id']);
                                                     </select>
                                                 </div>
 
-                                                <div class="col-md-5">
+                                                <div class="col-md-3">
                                                     <label class="col-md-12 col-form-label ">  Select Your Course Name *</label>
                                                     <select id="course" name="course" required="" class="form-select select2 all_change_student" autocomplete="off">
                                                         <option  value="">-- Select Your Course Name -- </option>
@@ -146,8 +146,13 @@ $USERS = new User($_SESSION['id']);
                                                 </div>
                                                 
                                                 <div class="col-md-2">
-                                                    <label class="col-md-12 col-form-label"> Exam Date *</label>
-                                                    <input type="date" class="form-control mb-3" id="admission_date" name="admission_date" required="">
+                                                    <label class="col-md-12 col-form-label"> Start Time *</label>
+                                                    <input type="time" class="form-control mb-3" id="start_time" name="start_time" required="">
+                                                </div>
+
+                                                <div class="col-md-2">
+                                                    <label class="col-md-12 col-form-label"> End Time *</label>
+                                                    <input type="time" class="form-control mb-3" id="end_time" name="end_time" required="">
                                                 </div>
 
                                                 <div class="col-md-1">
@@ -274,7 +279,8 @@ $USERS = new User($_SESSION['id']);
                     ["#course_year", "Please select year."],
                     ["#course_batch", "Please select batch."],
                     ["#course", "Please select course."],
-                    ["#admission_date", "Please select the exam date."]
+                    ["#start_time", "Please select the start time."],
+                    ["#end_time", "Please select the end time."]
                 ];
                 for (var i = 0; i < checks.length; i++) {
                     if (!$(checks[i][0]).val()) {

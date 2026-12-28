@@ -11,7 +11,8 @@ $course = isset($_GET['course']) ? $_GET['course'] : '';
 $center_id = isset($_GET['center']) ? $_GET['center'] : '';
 $year = isset($_GET['course_year']) ? $_GET['course_year'] : '';
 $batch = isset($_GET['course_batch']) ? $_GET['course_batch'] : '';
-$exam_date = isset($_GET['admission_date']) ? trim($_GET['admission_date']) : '';
+$start_time = isset($_GET['start_time']) ? trim($_GET['start_time']) : '';
+$end_time = isset($_GET['end_time']) ? trim($_GET['end_time']) : '';
 
 if ($course === '' || $center_id === '' || $year === '' || $batch === '') {
     die('Please select course year, batch and course.');
@@ -54,7 +55,11 @@ $center_heading = (stripos($center_name, 'Youth') !== false || stripos($center_n
         ? $center_name
         : 'National Youth Centre – ' . $center_name;
 
-$date_display = $exam_date !== '' ? admEsc(date('Y-m-d', strtotime($exam_date))) : '………………………….';
+// Date is left blank to be written by hand; exam time is printed next to it
+$time_display = '';
+if ($start_time !== '' && $end_time !== '') {
+    $time_display = admEsc(date('g.i A', strtotime($start_time)) . ' - ' . date('g.i A', strtotime($end_time)));
+}
 
 $dotted = 'border-bottom:1px dotted #000; font-weight:bold;';
 
@@ -88,8 +93,8 @@ foreach ($students as $i => $student) {
     $html .= '<div class="row">04. National Identity Card Number: <span style="' . $dotted . '">' . admEsc($STUDENT->nic) . '</span></div>';
 
     $html .= '<table style="width:100%; border-collapse:collapse; font-size:15px; margin-top:6px;"><tr>';
-    $html .= '<td style="width:55%;">05. Signature of student: ……………………………</td>';
-    $html .= '<td style="width:45%;">06. Date: ' . ($exam_date !== '' ? '<span style="' . $dotted . '">' . $date_display . '</span>' : $date_display) . '</td>';
+    $html .= '<td style="width:44%;">05. Signature of student: ……………………</td>';
+    $html .= '<td style="width:56%; white-space:nowrap;">06. Date: ………………' . ($time_display !== '' ? ' &nbsp;Time: <span style="' . $dotted . '">' . $time_display . '</span>' : '') . '</td>';
     $html .= '</tr></table>';
 
     $html .= '<div class="box">';
@@ -113,7 +118,7 @@ foreach ($students as $i => $student) {
     $td = 'border:1px solid #000; padding:3px 6px; height:20px;';
     $html .= '<table style="width:100%; border-collapse:collapse; font-size:14px; margin:6px 0 22px 0;">';
     $html .= '<tr><th style="' . $th . ' width:26%;">Paper / Test</th><th style="' . $th . ' width:16%;">Date</th><th style="' . $th . ' width:14%;">Time</th><th style="' . $th . ' width:16%;">Candidate&rsquo;s<br>Signature</th><th style="' . $th . ' width:16%;">Initials of<br>Investigator</th></tr>';
-    foreach (array('Theory Test', 'Practical Test', 'Oral Test') as $test) {
+    foreach (array('Theory Test', 'Practical Test') as $test) {
         $html .= '<tr><td style="' . $td . '">' . $test . '</td><td style="' . $td . '"></td><td style="' . $td . '"></td><td style="' . $td . '"></td><td style="' . $td . '"></td></tr>';
     }
     $html .= '</table>';
