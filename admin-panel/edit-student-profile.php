@@ -272,7 +272,7 @@ $USER = new User($_SESSION['id']);
         <script src="assets/js/pages/ecommerce-datatables.init.js"></script>
         <script src="assets/js/jquery.preloader.min.js" type="text/javascript"></script>
         <!-- App js -->
-        <script src="ajax/js/student.js" type="text/javascript"></script>
+        <script src="ajax/js/student.js?v=2" type="text/javascript"></script>
         <script src="assets/js/app.js"></script>
         <script src="assets/js/jquery.preloader.min.js" type="text/javascript"></script>
 

@@ -125,7 +125,7 @@ $COURSE = new Course($COURSE_REQUEST->course_id);
                                                         <td><?php echo $key ?></td>
 
                                                         <td><?php echo $student['id'] ?></td>
-                                                        <td><?php echo $student['fname'] ?></td>
+                                                        <td><?php echo $student['fname'] . ' ' . $student['lname'] ?></td>
                                                         <td><?php echo $student['nic'] ?></td>
                                                         <td><?php echo $APPFEDARATION->address ?></td>
                                                         <td><?php echo $DISTRICT->name ?></td>

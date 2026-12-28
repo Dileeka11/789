@@ -112,21 +112,25 @@ class Applications {
 
       public function update() {
 
-        $query = "UPDATE  `applications` SET "
-                . "`address` ='" . $this->address . "', "
-                . "`mobile_number` ='" . $this->mobile_number . "', "
-                . "`whatsapp_number` ='" . $this->whatsapp_number . "', "
-                . "`email` ='" . $this->email . "', "
-                . "`gn_id` ='" . $this->gn_id . "' "
-                . "WHERE `id` = '" . $this->id . "'";
-
         $db = new Database();
-        $result = $db->readQuery($query);
-        if ($result) {
-            return $this->__construct($this->centercode);
-        } else {
-            return FALSE;
+        $esc = function ($value) use ($db) {
+            return mysqli_real_escape_string($db->DB_CON, (string) $value);
+        };
+
+        $query = "UPDATE  `applications` SET "
+                . "`address` ='" . $esc($this->address) . "', "
+                . "`mobile_number` ='" . $esc($this->mobile_number) . "', "
+                . "`whatsapp_number` ='" . $esc($this->whatsapp_number) . "', "
+                . "`email` ='" . $esc($this->email) . "' ";
+
+        // An empty value is rejected by numeric columns in MySQL strict mode
+        if ($this->gn_id !== null && $this->gn_id !== '') {
+            $query .= ", `gn_id` ='" . $esc($this->gn_id) . "' ";
         }
+
+        $query .= "WHERE `id` = '" . $esc($this->id) . "'";
+
+        return $db->readQuery($query) ? TRUE : FALSE;
     }
 
     public function updateStatus() {

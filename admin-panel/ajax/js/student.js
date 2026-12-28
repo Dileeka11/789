@@ -172,13 +172,19 @@ $("document").ready(function () {
                         } else if (result.status === "error") {
                             swal({
                                 title: "Error!",
-                                text: "Something went wrong",
+                                text: result.message || "Something went wrong",
                                 type: "error",
-                                timer: 2000,
-                                showConfirmButton: false,
                             });
                         }
                     }, 2000);
+                },
+                error: function () {
+                    $(".someBlock").preloader("remove");
+                    swal({
+                        title: "Error!",
+                        text: "Update failed. Please try again.",
+                        type: "error",
+                    });
                 },
             });
         }
@@ -256,13 +262,19 @@ $("document").ready(function () {
                         } else if (result.status === "error") {
                             swal({
                                 title: "Error!",
-                                text: "Something went wrong",
+                                text: result.message || "Something went wrong",
                                 type: "error",
-                                timer: 2000,
-                                showConfirmButton: false,
                             });
                         }
                     }, 2000);
+                },
+                error: function () {
+                    $(".someBlock").preloader("remove");
+                    swal({
+                        title: "Error!",
+                        text: "Update failed. Please try again.",
+                        type: "error",
+                    });
                 },
             });
         }

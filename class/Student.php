@@ -910,20 +910,22 @@ public function getFilteredStudentsCheckExam($course = '', $center = '', $year =
     public function update()
     {
 
-        $query = "UPDATE  `student` SET "
-            . "`nic` ='" . $this->nic . "', "
-            . "`fname` ='" . $this->fname . "', "
-            . "`lname` ='" . $this->lname . "', "
-            . "`course_id` ='" . $this->course_id . "', "
-            . "`course_name` ='" . $this->course_name . "', "
-            . "`centercode` ='" . $this->centercode . "', "
-            . "`centername` ='" . $this->centername . "', "
-            . "`year` ='" . $this->year . "', "
-            . "`batch` ='" . $this->batch . "'  "
-            . "WHERE `id` = '" . $this->id . "'";
- 
-
         $db = new Database();
+        $esc = function ($value) use ($db) {
+            return mysqli_real_escape_string($db->DB_CON, (string) $value);
+        };
+
+        $query = "UPDATE  `student` SET "
+            . "`nic` ='" . $esc($this->nic) . "', "
+            . "`fname` ='" . $esc($this->fname) . "', "
+            . "`lname` ='" . $esc($this->lname) . "', "
+            . "`course_id` ='" . $esc($this->course_id) . "', "
+            . "`course_name` ='" . $esc($this->course_name) . "', "
+            . "`centercode` ='" . $esc($this->centercode) . "', "
+            . "`centername` ='" . $esc($this->centername) . "', "
+            . "`year` ='" . $esc($this->year) . "', "
+            . "`batch` ='" . $esc($this->batch) . "'  "
+            . "WHERE `id` = '" . $esc($this->id) . "'";
 
         $result = $db->readQuery($query);
 

@@ -37,42 +37,44 @@ if (isset($_POST['create'])) {
 //update doc
 
 if (isset($_POST['update'])) {
-  
-    
-    $STUDENT = new Student($_POST['id']);
-    $APPLICATION = new Applications($STUDENT->application_id);
-   
-     
-     
-    $STUDENT->fname = ucwords($_POST['fname'] . ' ' . $_POST['lname']);
-    $STUDENT->lname = ucwords($_POST['lname']);
-  
-    
-     
-    $STUDENT->nic =  $_POST['nic'];
-     $res = $STUDENT->update();
-    //$STUDENT->course_name =  $COURSE->cname ;
-     
-    //  $APPLICATION->address = $_POST['address'];
-    $APPLICATION->mobile_number = $_POST['mobile_number'];
-    $APPLICATION->whatsapp_number = $_POST['whatsapp_number'];
-    $APPLICATION->email = $_POST['email'];
-     $APPLICATION->gn_id = $_POST['gn_id'];
 
-     $APPLICATION->update();
-   
-    if ($res) {
-        $result = ["status" => 'success'];
-    } else {
-        $result = ["status" => 'error'];
+    try {
+        $STUDENT = new Student((int) $_POST['id']);
+        $APPLICATION = new Applications($STUDENT->application_id);
+
+        // Save the two name fields separately: pages and certificates print
+        // "fname lname", so joining them here would repeat the last name.
+        $STUDENT->fname = ucwords(trim($_POST['fname']));
+        $STUDENT->lname = ucwords(trim($_POST['lname']));
+        $STUDENT->nic = trim($_POST['nic']);
+
+        $res = $STUDENT->update();
+        $result = ["status" => $res ? 'success' : 'error'];
+
+        if ($APPLICATION->id) {
+            $APPLICATION->mobile_number = $_POST['mobile_number'];
+            $APPLICATION->whatsapp_number = $_POST['whatsapp_number'];
+            $APPLICATION->email = $_POST['email'];
+            $APPLICATION->gn_id = $_POST['gn_id'];
+
+            if (!$APPLICATION->update()) {
+                $result = ["status" => 'error'];
+            }
+        } elseif ($res && trim($_POST['mobile_number'] . $_POST['whatsapp_number'] . $_POST['email']) !== '') {
+            $result = [
+                "status" => 'error',
+                "message" => 'Name and NIC were saved, but the contact details were not: this student has no linked application.'
+            ];
+        }
+    } catch (Throwable $e) {
+        error_log('Student update failed (id ' . (int) $_POST['id'] . '): ' . $e->getMessage());
+        $result = ["status" => 'error', "message" => 'Update failed. Please contact the administrator.'];
     }
 
     echo json_encode($result);
 
     exit();
 }
-
-
 
 
 if (isset($_POST['payment_now'])) {
