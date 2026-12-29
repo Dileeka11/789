@@ -95,7 +95,7 @@ $USERS = new User($_SESSION['id']);
 
 
                                                  
-                                                <div class="col-md-2">
+                                                <div class="col-md-3">
                                                     <label class="col-md-12 col-form-label"> Select course Year  *</label>
                                                     <select class="form-select form-control mb-3 all_change_student"  id="course_year" name="course_year" autocomplete="off" required="">
                                                         <option selected="" value="">  -- Course Year  -- </option>  
@@ -109,7 +109,7 @@ $USERS = new User($_SESSION['id']);
                                                     </select>
                                                 </div>
 
-                                                <div class="col-md-2">
+                                                <div class="col-md-3">
                                                     <label class="col-md-12 col-form-label"> Select course Batch  *</label>
                                                     <select class="form-select mb-3 all_change_student"  id="course_batch" name="course_batch" autocomplete="off" required="">
                                                         <option selected="" value="">   -- Course Batch --   </option>  
@@ -122,7 +122,7 @@ $USERS = new User($_SESSION['id']);
                                                     </select>
                                                 </div>
 
-                                                <div class="col-md-3">
+                                                <div class="col-md-6">
                                                     <label class="col-md-12 col-form-label ">  Select Your Course Name *</label>
                                                     <select id="course" name="course" required="" class="form-select select2 all_change_student" autocomplete="off">
                                                         <option  value="">-- Select Your Course Name -- </option>
@@ -145,12 +145,17 @@ $USERS = new User($_SESSION['id']);
                                                     </select>
                                                 </div>
                                                 
-                                                <div class="col-md-2">
+                                                <div class="col-md-3">
+                                                    <label class="col-md-12 col-form-label"> Exam Date *</label>
+                                                    <input type="date" class="form-control mb-3" id="exam_date" name="exam_date" required="">
+                                                </div>
+
+                                                <div class="col-md-3">
                                                     <label class="col-md-12 col-form-label"> Start Time *</label>
                                                     <input type="time" class="form-control mb-3" id="start_time" name="start_time" required="">
                                                 </div>
 
-                                                <div class="col-md-2">
+                                                <div class="col-md-3">
                                                     <label class="col-md-12 col-form-label"> End Time *</label>
                                                     <input type="time" class="form-control mb-3" id="end_time" name="end_time" required="">
                                                 </div>
@@ -279,6 +284,7 @@ $USERS = new User($_SESSION['id']);
                     ["#course_year", "Please select year."],
                     ["#course_batch", "Please select batch."],
                     ["#course", "Please select course."],
+                    ["#exam_date", "Please select the exam date."],
                     ["#start_time", "Please select the start time."],
                     ["#end_time", "Please select the end time."]
                 ];

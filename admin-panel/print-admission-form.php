@@ -13,6 +13,7 @@ $year = isset($_GET['course_year']) ? $_GET['course_year'] : '';
 $batch = isset($_GET['course_batch']) ? $_GET['course_batch'] : '';
 $start_time = isset($_GET['start_time']) ? trim($_GET['start_time']) : '';
 $end_time = isset($_GET['end_time']) ? trim($_GET['end_time']) : '';
+$exam_date = isset($_GET['exam_date']) ? trim($_GET['exam_date']) : '';
 
 if ($course === '' || $center_id === '' || $year === '' || $batch === '') {
     die('Please select course year, batch and course.');
@@ -55,7 +56,9 @@ $center_heading = (stripos($center_name, 'Youth') !== false || stripos($center_n
         ? $center_name
         : 'National Youth Centre – ' . $center_name;
 
-// Date is left blank to be written by hand; exam time is printed next to it
+// Exam date and time selected on the report page. The date at point 06 is written by hand.
+$exam_date_ts = $exam_date !== '' ? strtotime($exam_date) : false;
+$exam_date_display = $exam_date_ts ? '<span style="border-bottom:1px dotted #000; font-weight:bold;">' . date('Y-m-d', $exam_date_ts) . '</span>' : '………………';
 $time_display = '';
 if ($start_time !== '' && $end_time !== '') {
     $time_display = admEsc(date('g.i A', strtotime($start_time)) . ' - ' . date('g.i A', strtotime($end_time)));
@@ -79,7 +82,6 @@ $total = count($students);
 $students = array_values((array) $students);
 foreach ($students as $i => $student) {
     $STUDENT = new Student($student);
-    $APP = new Applications($STUDENT->application_id);
 
     $html .= '<div' . ($i < $total - 1 ? ' style="page-break-after:always;"' : '') . '>';
     $html .= '<div style="text-align:center; font-family: Calibri, Arial, sans-serif; font-weight:bold; font-size:17px; margin:0 0 16px 0;">' . admEsc($center_heading) . '</div>';
@@ -87,15 +89,12 @@ foreach ($students as $i => $student) {
     $html .= '<div class="row">Admission form for <u>' . admEsc($COURSE->cname) . ' (' . $course_type . ')</u> final examination</div>';
     $html .= '<div class="row" style="text-align:center; padding-left:180px;">Year<b>:</b> <u>' . admEsc($year) . '</u> &nbsp; Batch : <u>' . admBatchOrdinal($batch) . ' Batch</u></div>';
 
-    $html .= '<div class="row">01. Examination Number: <span style="' . $dotted . '">' . admEsc($STUDENT->id) . '</span></div>';
-    $html .= '<div class="row">02. Name with Initials: <span style="' . $dotted . '">' . admEsc(trim($STUDENT->fname . ' ' . $STUDENT->lname)) . '</span></div>';
-    $html .= '<div class="row">03. Telephone Number: <span style="' . $dotted . '">' . admEsc($APP->mobile_number) . '</span></div>';
+    $html .= '<div class="row">01. Exam Date: ' . $exam_date_display . ($time_display !== '' ? ' &nbsp;&nbsp; Time: <span style="' . $dotted . '">' . $time_display . '</span>' : '') . '</div>';
+    $html .= '<div class="row">02. Examination Number: <span style="' . $dotted . '">' . admEsc($STUDENT->id) . '</span></div>';
+    $html .= '<div class="row">03. Name with Initials: <span style="' . $dotted . '">' . admEsc(trim($STUDENT->fname . ' ' . $STUDENT->lname)) . '</span></div>';
     $html .= '<div class="row">04. National Identity Card Number: <span style="' . $dotted . '">' . admEsc($STUDENT->nic) . '</span></div>';
 
-    $html .= '<table style="width:100%; border-collapse:collapse; font-size:15px; margin-top:6px;"><tr>';
-    $html .= '<td style="width:44%;">05. Signature of student: ……………………</td>';
-    $html .= '<td style="width:56%; white-space:nowrap;">06. Date: ………………' . ($time_display !== '' ? ' &nbsp;Time: <span style="' . $dotted . '">' . $time_display . '</span>' : '') . '</td>';
-    $html .= '</tr></table>';
+    $html .= '<div class="row">05. Signature of student: …………………… &nbsp;&nbsp;&nbsp;&nbsp; 06. Date: ………………</div>';
 
     $html .= '<div class="box">';
     $html .= '<p>All the examinations are held in the lecture halls of the ' . admEsc($center_heading) . ' and the candidates should be at the Centre before 30 minutes of the commencement of examinations on the relevant days. The time table of the examination is attached hereto.</p>';
